@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="studio.css">
 <script defer src="cobalt.js"></script>
 <script defer src="v3-blue.js?v=5"></script>
-<script defer src="engine.js?v=3"></script>
+<script defer src="engine.js?v=6"></script>
 <script defer src="vendor/heic-to-1.6.7.js"></script>
-<script defer src="studio.js?v=3"></script>
+<script defer src="studio.js?v=6"></script>
 </head>
 <body>
 <header><div class="wordmark"><i></i>852CAMERA</div><span>回圖工作台</span></header>
@@ -53,7 +53,7 @@
 <div class="pair"><label>畫面比例<select name="ratio"><option value="original">跟原相</option><option value="story">9:16 · Story（無安全區限制）</option><option value="reel">9:16 · Reels（安全區保護）</option><option value="post">4:5 · IG 貼文</option><option value="square">1:1 · 正方形</option></select></label><label>相片格式<select name="imageFormat"><option value="image/jpeg">JPG</option><option selected value="image/png">PNG</option></select></label></div>
 <label class="background-field">相片背景<select name="background"><option value="blur">模糊原相</option><option selected value="dark">深色</option><option value="white">白色</option><option value="transparent">透明</option></select></label>
 <div class="actions"><button id="save-photo" class="primary" type="button" disabled>下載相片</button><button id="save-mov" type="button" disabled>下載透明 MOV</button></div>
-<button id="save-brand" type="button" hidden>下載常駐白字 PNG</button><small>Reels 常駐白字會保留至 MOV 結尾；PNG 可疊喺全條影片。</small><small>5 秒透明 MOV：橫條由左至右展開，停留後反向收起；座位圖及 Logo 同步淡出。</small>
+<button id="save-brand" type="button" hidden>下載常駐白字 PNG</button><small>Reels 透明 MOV 全長 6 秒，最後 1 秒只顯示白色租借字句。白字 PNG 可疊喺全條影片。</small><small>水印動畫維持 5 秒，橫條收起時，座位圖同 Logo 會同步淡出。</small>
 <div id="job" hidden><progress max="100" value="0" aria-label="動畫匯出進度"></progress><button id="cancel" type="button">取消</button></div>
 <p id="status" role="status"></p>
 </section>

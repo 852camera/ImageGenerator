@@ -239,7 +239,7 @@ byId('play').onclick=()=>{
   byId('play').textContent='停止預覽';
   const tick=now=>{
     const elapsed=(now-started)/1000;
-    if(elapsed>=s.overlaySeconds) {previewFrame=0;byId('play').textContent='▷ 預覽動畫';draw(0);return;}
+    if(elapsed>=s.overlaySeconds+reelFooterSeconds(s)) {previewFrame=0;byId('play').textContent='▷ 預覽動畫';draw(0);return;}
     draw(overlayAnimationProgress(elapsed,s));
     previewFrame=requestAnimationFrame(tick);
   };
@@ -265,7 +265,7 @@ async function exportFile(animated) {
     const base=(filename || '852CAMERA')+(s.bannerStyle==='blue'?'_V3Blue':'_cobalt');
     if (animated) {
       const blob=await buildAnimatedOverlayMOV(s,exportSource,assets,size,state,value=>progress.value=value);
-      downloadBlob(blob,base+'_overlay.mov');
+      downloadBlob(blob,base+(reelFooterSeconds(s)?'_overlay_6s.mov':'_overlay.mov'));
     } else {
       const full=document.createElement('canvas');
       renderScene(full,s,exportSource,assets, {size});

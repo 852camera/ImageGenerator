@@ -804,6 +804,17 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 // Mirror the entrance at the end, including a transparent final encoded frame.
+// Keep the original animation timing. Its final Reels frame contains only the footer.
+function reelFooterSeconds(s) {
+  return s.ratio === 'reel' && s.artwork === 'cobalt' ? 1 : 0;
+}
+function appendReelFooter(samples, s) {
+  const count = Math.round(reelFooterSeconds(s) * s.overlayFps);
+  if (count && samples.length) {
+    const footer = samples[samples.length - 1];
+    for (let i = 0; i < count; i++) samples.push(footer);
+  }
+}
 function overlayAnimationProgress(seconds, s) {
   const end = Math.max(0, s.overlaySeconds - 1 / s.overlayFps);
   const fade = Math.min(s.overlayFadeSeconds, end / 2);
@@ -976,6 +987,7 @@ async function buildAnimatedOverlayMOV(settings, source, assets, size, state, on
     }
     if (state.cancelled) throw new DOMException('Cancelled','AbortError');
     onProgress(99,'正在封裝透明 MOV…');
+    appendReelFooter(samples,s);
     return makeAlphaMOV(samples,size.w,size.h,s.overlayFps);
   } finally { animation?.dispose(); canvas.width = canvas.height = 1; samples.length = 0; }
 }
