@@ -56,20 +56,25 @@ function drawBlue(ctx,s,assets,size,opts,bounds,custom,begin,end) {
     if(header) {
       rect(0,0,W,68,0,'#2455f5');
       const event=title.match(/^(\[.+?\])\s+(.+站)$/);
+      font(44);
+      const showBadge=!!event||ctx.measureText(title).width<=W-175;
       if(event) {
         write(event[1],20,49,44,W*.38);
         write(event[2],W*.425,47,32,W*.35);
       } else {
-        const room=W-175;
-        font(30);
-        if(ctx.measureText(title).width<=room) {
-          write(title,20,49,44,room);
+        const room=W-(showBadge?175:40);
+        font(44);
+        const size=Math.min(44,44*room/Math.max(1,ctx.measureText(title).width));
+        if(size>=23) {
+          write(title,20,34+size*.34,size,room);
         } else {
+          font(27);
           // Prefer balanced lines at word boundaries without distorting glyphs.
           const chars=Array.from(title);
           let best=Infinity, pair=[title,''];
           for(let i=1;i<chars.length;i++) {
             const a=chars.slice(0,i).join('').trim(), b=chars.slice(i).join('').trim();
+            if (/[《「【（(“‘\[]$/.test(a)||/^[》」】）)”，。！？、’\]]/.test(b)) continue;
             const penalty=/[A-Za-z0-9]/.test(chars[i-1])&&/[A-Za-z0-9]/.test(chars[i]) ? room : 0;
             const score=Math.max(ctx.measureText(a).width,ctx.measureText(b).width)+penalty;
             if(score<best) {best=score;pair=[a,b];}
@@ -78,7 +83,7 @@ function drawBlue(ctx,s,assets,size,opts,bounds,custom,begin,end) {
           write(pair[1],20,59,27,room);
         }
       }
-      write('客人回圖',W-128,44,26,108);
+      if(showBadge) write('客人回圖',W-128,44,26,108);
     }
     function metric(value,label,x,space) {
       const y=header?68:0;
