@@ -11,6 +11,7 @@ const RATIOS = {
   original: [1080, 1920, '原始比例']
 };
 const DEFAULTS = {
+  bannerStyle: 'original',
   artwork: "classic",
   ratio: 'reel',
   resolution: '1080',
@@ -414,6 +415,13 @@ function renderScene(canvas, s, source, assets = {}, opts = {}) {
       h: bh
     };
   };
+  if (s.bannerStyle === 'blue') {
+    drawBlue(ctx,s,assets,size,opts,bounds,custom,beginLayer,endLayer);
+    if (safeArea) ctx.restore();
+    if (!opts.onlyLayer) drawPersistentReelBrand(ctx,s,w,h);
+    ctx.restore();
+    return {bounds,warnings,geometry,size,safeArea};
+  }
   // The brand footer is a separate, centered text layer with its own content, size and bottom spacing.
   let brandRect = null,
     brandLines = [],

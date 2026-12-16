@@ -104,6 +104,16 @@ async function loadPhoto(file) {
       : '開唔到呢張相。請試 JPG、PNG 或 WebP。';
   }
 }
+const companyLogo=new Image();
+companyLogo.dataset.brand='852CAMERA';
+companyLogo.onload=()=>{
+  if(logoSequence) return;
+  logo=companyLogo;
+  byId('logo-name').textContent='852CAMERA';
+  byId('clear-logo').hidden=false;
+  draw();
+};
+companyLogo.src='../logo.jpg';
 const logoInput=byId('logo-file');
 byId('pick-logo').onclick=()=>logoInput.click();
 byId('clear-logo').onclick=()=>{
@@ -217,6 +227,7 @@ for (const name of ['dragleave','drop']) drop.addEventListener(name,e=>{e.preven
 drop.addEventListener('drop',e=>loadPhoto(e.dataTransfer.files[0]));
 form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('input',event=>{
+  if(event.target.name==='bannerStyle') positions={};
   if(event.target.name==='mapPosition') {delete positions.map;}
   if(event.target.name==='logoPosition') delete positions.logo;
   stopPreview();
@@ -251,7 +262,7 @@ async function exportFile(animated) {
   draw();
   try {
     await document.fonts?.ready;
-    const base=(filename || '852CAMERA')+'_cobalt';
+    const base=(filename || '852CAMERA')+(s.bannerStyle==='blue'?'_V3Blue':'_cobalt');
     if (animated) {
       const blob=await buildAnimatedOverlayMOV(s,exportSource,assets,size,state,value=>progress.value=value);
       downloadBlob(blob,base+'_overlay.mov');
@@ -327,8 +338,8 @@ function updateCaption() {
   const sections=[];
   if(s.eventName) sections.push('【 '+s.eventName+' 】');
   const details=[];
-  if(equipment) details.push('拍攝器材：'+equipment);
-  if(location) details.push('拍攝位置：'+location);
+  if(equipment) details.push('器材：'+equipment);
+  if(location) details.push('位置：'+location);
   if(details.length) sections.push(details.join('\n'));
   if(s.optionalText) sections.push(s.optionalText);
   sections.push('#租相機 #租鏡頭 #相機出租 #鏡頭出租 #演唱會 #追星鏡頭 #追星相機 #相機租借');

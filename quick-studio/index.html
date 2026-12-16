@@ -6,9 +6,10 @@
 <title>客人回圖工作台 · 852CAMERA</title>
 <link rel="stylesheet" href="studio.css">
 <script defer src="cobalt.js"></script>
-<script defer src="engine.js"></script>
+<script defer src="v3-blue.js?v=3"></script>
+<script defer src="engine.js?v=3"></script>
 <script defer src="vendor/heic-to-1.6.7.js"></script>
-<script defer src="studio.js"></script>
+<script defer src="studio.js?v=3"></script>
 </head>
 <body>
 <header><div class="wordmark"><i></i>852CAMERA</div><span>回圖工作台</span></header>
@@ -27,7 +28,8 @@
 </section>
 <section class="block details">
 <h2><span>02</span> 填寫資料</h2>
-<label>資料文字大小 <output id="text-size-value" for="text-size">100%</output><input id="text-size" name="textSize" type="range" min="50" max="200" step="5" value="100" aria-describedby="text-size-hint"></label><small id="text-size-hint">調整活動名、器材、地點及補充資料；100% 為原本大小。文字較多時會自動換行及縮放，以配合版面。</small>
+<label>水印款式<select name="bannerStyle"><option value="blue">V3 Blue</option><option value="original">經典藍條</option></select></label>
+<label>資料文字大小 <output id="text-size-value" for="text-size">100%</output><input id="text-size" name="textSize" type="range" min="50" max="200" step="5" value="100" aria-describedby="text-size-hint"></label><small id="text-size-hint">調整活動名、器材、地點及補充資料；100% 為原本大小。文字較多時會自動縮放，以配合版面。</small>
 <label>活動名稱<input name="eventName" placeholder="例如：新城勁爆頒獎禮 2026 記者會" maxlength="180"></label>
 <div class="pair"><label>相機／手機<input name="camera" placeholder="Canon R7" maxlength="75"></label><label>鏡頭<input name="lens" placeholder="RF 70–200mm F2.8" maxlength="75"></label></div>
 <label>場地<input name="venue" placeholder="例如：MOSTown 新港城中心" maxlength="120"></label>
@@ -39,17 +41,17 @@
 <div id="map-controls" hidden>
 <p id="map-hint">直接點座位圖落針，再點一下可以移動。鍵盤可用方向鍵微調。</p>
 <button id="map-picker" type="button" aria-label="設定座位圖圖針" aria-describedby="map-hint"><img id="map-image" alt="座位圖"><span id="pin-marker" aria-hidden="true" hidden></span></button>
-<div class="pair map-actions"><label>座位圖位置<select name="mapPosition"><option value="top-right">右上</option><option value="top-left">左上</option><option value="bottom-right">右下</option><option value="bottom-left">左下</option></select></label><button id="clear-pin" type="button" disabled>清除圖針</button></div>
+<div class="pair map-actions"><label>座位圖位置<select name="mapPosition"><option value="top-right">右上</option><option value="top-left">左上</option><option selected value="bottom-right">右下</option><option value="bottom-left">左下</option></select></label><button id="clear-pin" type="button" disabled>清除圖針</button></div>
 <label>座位圖大小 <output id="map-size-value">22%</output><input name="mapSize" type="range" min="10" max="38" value="22"></label><p id="pin-status" role="status"></p>
 </div></details>
 <details class="logo-settings"><summary>加入 Logo／圖示</summary>
 <div class="pair extra"><div><button type="button" id="pick-logo">選擇圖示</button><input id="logo-file" type="file" accept="image/*" hidden><button type="button" id="clear-logo" hidden>移除</button><small id="logo-name"></small></div>
-<label>圖示位置<select name="logoPosition"><option value="top-left">左上</option><option value="top-right">右上</option><option value="bottom-left">左下</option><option value="bottom-right">右下</option></select></label></div><label>Logo 大小 <output id="logo-size-value">15%</output><input name="logoSize" type="range" min="8" max="40" value="15"></label></details>
+<label>圖示位置<select name="logoPosition"><option value="top-left">左上</option><option value="top-right">右上</option><option value="bottom-left">左下</option><option value="bottom-right">右下</option></select></label></div><label>Logo 大小 <output id="logo-size-value">12%</output><input name="logoSize" type="range" min="8" max="40" value="12"></label></details>
 </section>
 <section class="block exports">
 <h2><span>03</span> 下載成品</h2>
-<div class="pair"><label>畫面比例<select name="ratio"><option value="original">跟原相</option><option value="story">9:16 · Story（無安全區限制）</option><option value="reel">9:16 · Reels（安全區保護）</option><option value="post">4:5 · IG 貼文</option><option value="square">1:1 · 正方形</option></select></label><label>相片格式<select name="imageFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label></div>
-<label class="background-field">相片背景<select name="background"><option value="blur">模糊原相</option><option value="dark">深色</option><option value="white">白色</option><option value="transparent">透明</option></select></label>
+<div class="pair"><label>畫面比例<select name="ratio"><option value="original">跟原相</option><option value="story">9:16 · Story（無安全區限制）</option><option value="reel">9:16 · Reels（安全區保護）</option><option value="post">4:5 · IG 貼文</option><option value="square">1:1 · 正方形</option></select></label><label>相片格式<select name="imageFormat"><option value="image/jpeg">JPG</option><option selected value="image/png">PNG</option></select></label></div>
+<label class="background-field">相片背景<select name="background"><option value="blur">模糊原相</option><option selected value="dark">深色</option><option value="white">白色</option><option value="transparent">透明</option></select></label>
 <div class="actions"><button id="save-photo" class="primary" type="button" disabled>下載相片</button><button id="save-mov" type="button" disabled>下載透明 MOV</button></div>
 <button id="save-brand" type="button" hidden>下載常駐白字 PNG</button><small>Reels 常駐白字會保留至 MOV 結尾；PNG 可疊喺全條影片。</small><small>5 秒透明 MOV：橫條由左至右展開，停留後反向收起；座位圖及 Logo 同步淡出。</small>
 <div id="job" hidden><progress max="100" value="0" aria-label="動畫匯出進度"></progress><button id="cancel" type="button">取消</button></div>
