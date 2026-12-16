@@ -44,7 +44,14 @@ function drawBlue(ctx,s,assets,size,opts,bounds,custom,begin,end) {
     ctx.textAlign='left';ctx.textBaseline='alphabetic';
     const font=(n,weight=700)=>{ctx.font=weight+' '+n+'px "Segoe UI","Noto Sans HK","PingFang HK",sans-serif'};
     function write(str,x,y,n,max,color=white,weight=700) {
-      font(n,weight);ctx.fillStyle=color;ctx.fillText(str,x,y,max);
+      font(n,weight);
+      const fit=Math.min(1,max/Math.max(1,ctx.measureText(str).width));
+      ctx.save();
+      ctx.translate(x,y-n*.35*(1-fit));
+      ctx.scale(fit,fit);
+      ctx.fillStyle=color;
+      ctx.fillText(str,0,0);
+      ctx.restore();
     }
     if(header) {
       rect(0,0,W,68,0,'#2455f5');
@@ -52,7 +59,25 @@ function drawBlue(ctx,s,assets,size,opts,bounds,custom,begin,end) {
       if(event) {
         write(event[1],20,49,44,W*.38);
         write(event[2],W*.425,47,32,W*.35);
-      } else write(title,20,49,44,W-175);
+      } else {
+        const room=W-175;
+        font(30);
+        if(ctx.measureText(title).width<=room) {
+          write(title,20,49,44,room);
+        } else {
+          // Prefer balanced lines at word boundaries without distorting glyphs.
+          const chars=Array.from(title);
+          let best=Infinity, pair=[title,''];
+          for(let i=1;i<chars.length;i++) {
+            const a=chars.slice(0,i).join('').trim(), b=chars.slice(i).join('').trim();
+            const penalty=/[A-Za-z0-9]/.test(chars[i-1])&&/[A-Za-z0-9]/.test(chars[i]) ? room : 0;
+            const score=Math.max(ctx.measureText(a).width,ctx.measureText(b).width)+penalty;
+            if(score<best) {best=score;pair=[a,b];}
+          }
+          write(pair[0],20,28,27,room);
+          write(pair[1],20,59,27,room);
+        }
+      }
       write('客人回圖',W-128,44,26,108);
     }
     function metric(value,label,x,space) {
@@ -65,7 +90,8 @@ function drawBlue(ctx,s,assets,size,opts,bounds,custom,begin,end) {
           font(n);return {t,n,width:ctx.measureText(t).width};
         });
         const total=runs.reduce((a,r)=>a+r.width,0)+(runs.length===2?6:32);
-        ctx.save();ctx.translate(x,baseline);ctx.scale(Math.min(1,space/total),1);
+        const fit=Math.min(1,space/total);
+        ctx.save();ctx.translate(x,baseline-30*(1-fit));ctx.scale(fit,fit);
         let at=0;
         runs.forEach((r,i)=>{write(r.t,at,0,r.n,r.width+1,i%2?sky:white);at+=r.width+(i===1?20:6)});
         ctx.restore();
